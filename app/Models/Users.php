@@ -3,43 +3,40 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Users extends Authenticatable
-
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
-    // Optional: Tukuyin ang table name kung hindi sumusunod sa naming convention
     protected $table = 'users';
+    protected $dates = ['deleted_at'];
 
-    // Fields na puwedeng i-fill sa mass assignment
-    protected $fillable = [
-        'fullname',
-        'sex',
-        'birthdate',
-        'civil_status',
-        'contact_number',
-        'email',
-        'address',
-        'password',
-        'personal_picture',
-        'valid_id_front',
-        'valid_id_back',
-        'status',
-    ];
+protected $fillable = [
+    'user_id',
+    'fullname',
+    'sex',
+    'birthdate',
+    'civil_status',
+    'contact_number',
+    'email',
+    'address',
+    'password',
+    'personal_picture',
+    'valid_id_front',
+    'valid_id_back',
+    'status',
+    'role',
+];
 
-    // Hide sensitive fields
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    // Auto-cast fields
     protected $casts = [
         'birthdate' => 'date',
     ];
